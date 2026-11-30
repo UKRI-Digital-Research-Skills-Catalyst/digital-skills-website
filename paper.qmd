@@ -4,21 +4,21 @@
 
 The growth of data-intensive research, artificial intelligence and computational methods has increased demand for digital research skills training across the research community. Alongside the development of training provision, there is a need for effective ways to describe, organise and discover learning resources, particularly where provision is distributed across institutions, disciplines and training providers.
 
-The UKRI Digital Research Skills Catalyst was established to build on the activities and outputs of the UKRI-funded DaSH projects and to support a more accessible and connected national digital research skills training and support service. As part of this work, a course audit was undertaken across the seven participating DaSH projects. The audit informed the development of a metadata schema for describing training resources within the Catalyst catalogue.
+The UKRI Digital Research Skills Catalyst was established to build on the activities and outputs of the UKRI-funded DaSH projects and to support a more accessible and connected national digital research skills training and support service. A central component of this work was the development of a metadata schema to support the consistent description and discovery of training resources within the Catalyst catalogue.
 
-The schema was designed with interoperability as a central consideration. Existing learning-resource metadata properties, particularly those associated with Schema.org and the Training eSupport System (TeSS), were reviewed to identify fields suitable for describing the resources. Additional metadata fields were developed where existing properties did not adequately represent information required by the Catalyst catalogue. A further contribution was the development of granular competency vocabularies to describe both the knowledge and skills expected of learners before undertaking a resource and the competencies they could expect to develop through it.
+The schema was informed by an audit of training provision across the seven participating DaSH projects and developed with interoperability as a central consideration. Existing metadata approaches, particularly Schema.org and the Training eSupport System (TeSS), were reviewed to identify suitable properties for describing training resources. Schema.org provided an established vocabulary from which relevant metadata properties could be adopted, while additional Catalyst-specific properties and controlled vocabularies were developed to address requirements that were not adequately represented by existing approaches.
 
-The resulting schema underpins the Digital Research Skills Catalyst's browsable online catalogue. Its metadata fields are mapped to the existing TeSS metadata model, enabling Catalyst resources to be ingested into TeSS without requiring an alternative metadata model to be introduced.
+A further contribution was the development of granular competency vocabularies to describe both the knowledge and skills expected of learners before undertaking a resource and the competencies they could expect to develop through it. These are represented through the `competencyRequired` and `teaches` properties.
 
-This paper describes the rationale, development and implementation of the schema and competency vocabularies. It presents the work as a practical approach to improving the description and discovery of digital research skills training resources, while contributing to wider efforts to make training provision more interoperable and reusable.
+The resulting schema underpins the Catalyst's browsable online catalogue. Its metadata structure is mapped to the existing TeSS metadata model, allowing Catalyst resources to be ingested into TeSS without requiring an alternative metadata model to be introduced.
 
-**Keywords:** digital research skills; training resources; metadata schema; competencies; learning outcomes; interoperability; TeSS; FAIR training materials; research infrastructure.
+This paper describes the rationale, development and implementation of the schema and competency vocabularies. It presents the work as a practical approach to improving the description and discovery of digital research skills training resources through the reuse and extension of established metadata vocabularies.
 
----
+**Keywords:** digital research skills; training resources; metadata schema; Schema.org; competencies; learning outcomes; interoperability; TeSS; FAIR training materials; research infrastructure.
 
 ## Introduction
 
-Digital research increasingly relies on computational methods, data science, research software, artificial intelligence and specialist digital infrastructure. The ability to use these methods is therefore important not only for researchers, but also for the research technical professionals and specialists who develop, maintain and support digital research infrastructure.
+Digital research increasingly relies on computational methods, data science, research software, artificial intelligence and specialist digital infrastructure. The ability to use these methods is therefore important not only for researchers, but also for research technical professionals and specialists who develop, maintain and support digital research infrastructure.
 
 The demand for digital research skills training has grown alongside this change. However, training provision is often distributed across institutions, disciplines and specialist communities. Resources may be developed by individual projects or training providers, using different approaches to describing their content, intended audiences, prerequisites and learning outcomes. This can make it difficult for prospective learners to identify appropriate training, compare resources and understand how different opportunities relate to their existing knowledge and skills.
 
@@ -28,7 +28,11 @@ A central ambition of the Catalyst was to provide a high-profile portal through 
 
 Metadata therefore formed an important part of the Catalyst's infrastructure. A shared schema could provide a common structure for describing resources from different providers, while controlled vocabularies could improve consistency and make information more meaningful to prospective learners. Interoperability was also important: the metadata needed to support the Catalyst catalogue while allowing resources to be shared with established training-resource discovery services.
 
-This paper describes the development of the metadata schema and associated competency vocabularies used by the UKRI Digital Research Skills Catalyst. It focuses on the course audit that informed the work, the selection and extension of metadata properties, the development of competency descriptions, and the mapping of the resulting metadata to the TeSS model.
+An important consideration in developing the schema was the availability of existing metadata standards and vocabularies. In particular, Schema.org provides a widely adopted vocabulary for describing entities and structured information on the web, including educational resources and learning opportunities. Reusing appropriate properties from an established vocabulary offers a basis for consistent metadata representation and potential interoperability with other systems.
+
+However, the requirements of a specialist digital research skills catalogue extend beyond general descriptions of educational resources. Information about specific research competencies, expected prior knowledge, funding and resource characteristics required additional consideration. The Catalyst therefore adopted an approach that combined existing Schema.org properties with Catalyst-specific metadata definitions and supporting controlled vocabularies.
+
+This paper describes the development of the metadata schema and associated competency vocabularies used by the UKRI Digital Research Skills Catalyst. It focuses on the course audit that informed the work, the review and selection of existing metadata properties, the development of additional metadata fields and competency descriptions, and the mapping of the resulting metadata to the TeSS model.
 
 ## Project context and requirements
 
@@ -41,8 +45,8 @@ The resulting metadata approach needed to address several requirements:
 1. **Consistent description:** resources from different projects and providers needed to be described using a shared set of metadata fields.
 2. **Discoverability:** metadata needed to support browsing and filtering so that users could identify resources relevant to their interests and requirements.
 3. **Learner suitability:** descriptions needed to communicate the intended audience, expected prior knowledge, learning content and likely learning outcomes.
-4. **Interoperability:** the schema needed to align with existing approaches to describing learning resources, particularly those used by TeSS.
-5. **Extensibility:** the metadata structure needed to accommodate information important to the Catalyst catalogue where existing schemas did not provide an adequate property.
+4. **Interoperability:** the schema needed to reuse and align with existing approaches to describing learning resources, particularly Schema.org and TeSS.
+5. **Extensibility:** the metadata structure needed to accommodate information important to the Catalyst catalogue where existing properties did not provide an adequate solution.
 6. **Maintainability:** the schema and its vocabularies needed to be documented in a form that could be maintained as the catalogue developed.
 
 These requirements informed both the selection of metadata properties and the development of controlled vocabularies.
@@ -59,29 +63,39 @@ Particular attention was required when recording competencies. The level of deta
 
 Following the initial audit and metadata collation, records were reviewed by the relevant DaSH providers. The York DaSH team then screened the records for completeness and consistency, helping to ensure that the catalogue entries followed the agreed metadata definitions.
 
-### Review of existing metadata approaches
+### Review of existing metadata standards and vocabularies
 
-Interoperability was a key consideration in the design of the schema. Rather than developing an entirely independent metadata model, the project reviewed existing approaches to describing learning resources.
+Interoperability was a key consideration in the development of the schema. Rather than developing an entirely independent metadata model, the project reviewed existing approaches to describing learning resources, with particular attention to Schema.org and TeSS.
 
-TeSS was the primary interoperability reference because it provides an established infrastructure for discovering training resources. In addition, learning-resource properties available through Schema.org were screened to identify properties that were relevant to the Catalyst's requirements.
+Schema.org was considered as a source of established metadata properties that could be adopted to describe training resources and their associated information. Its widespread use for structured data on the web made it a useful starting point for developing a catalogue schema that could draw on recognised terminology and property definitions.
 
-This review informed the selection of properties that could be reused or mapped to existing metadata models. However, the review also identified information important to the Catalyst catalogue that was not adequately represented by the available properties. Additional fields were therefore introduced to meet these requirements.
+The review considered which existing properties were appropriate for the Catalyst's requirements and could be incorporated into the metadata structure. Reusing these properties provided a foundation for describing resources in a way that was aligned with an established vocabulary rather than requiring every metadata field to be defined independently.
 
-The resulting approach combined reuse of established metadata properties with extensions to support the specific needs of the Catalyst catalogue.
+However, the review also identified requirements specific to the Catalyst catalogue that were not adequately represented by the available properties. These included the need to describe particular aspects of research training provision and to provide more detailed information about learner competencies. Catalyst-specific metadata definitions and controlled vocabularies were therefore developed to complement the existing properties.
 
-### Metadata schema and Google Sheet structure
+The Training eSupport System (TeSS) was also reviewed as an important interoperability reference. TeSS provides an established infrastructure for discovering training resources, and compatibility with its metadata model was a requirement for making Catalyst resources available through the wider training-resource discovery environment.
+
+The resulting approach therefore combined three complementary elements:
+
+- Reuse of relevant properties from Schema.org.
+- Additional Catalyst-specific metadata definitions to address catalogue requirements.
+- Mapping to the TeSS metadata model to support resource exchange and discovery.
+
+This approach allowed the Catalyst to benefit from existing metadata conventions while retaining the flexibility required to describe digital research skills training.
+
+### Metadata schema and workbook structure
 
 The metadata schema defines the structure and meaning of the information used to describe training resources in the Digital Research Skills Catalyst catalogue. It is documented and maintained in a Google Sheet containing the catalogue records, schema definitions and supporting controlled vocabularies.
 
-The Google Sheet is organised into several tabs, each serving a distinct purpose.
+The workbook is organised into several worksheets, each serving a distinct purpose.
 
-The `Catalogue` tab contains the metadata records used by the Catalyst website. Each row represents an individual training resource, with columns corresponding to metadata properties describing different aspects of that resource.
+The `Catalogue` worksheet contains the metadata records used by the Catalyst website. Each row represents an individual training resource, with columns corresponding to metadata properties describing different aspects of that resource.
 
-The `Schema Definitions` tab documents the metadata properties, including their descriptions, expected data types, inclusion in the catalogue and associated vocabulary or guidance. This provides a reference for contributors and maintainers, helping ensure that fields are interpreted and populated consistently.
+The `Schema Definitions` worksheet documents the metadata properties, including their descriptions, expected data types, inclusion guidance and associated vocabularies. Importantly, it also records the origin of each property, distinguishing between Catalyst-specific definitions and properties derived from Schema.org.
 
-Additional tabs contain the controlled vocabularies used by particular metadata properties. These include values relating to audience, access mode, approximate time required, learning-resource type, funding and providers. Separate competency information supports the `competencyRequired` and `teaches` properties.
+Additional worksheets contain the controlled vocabularies used by particular metadata properties. These include values relating to audience, access mode, approximate time required, educational level, learning-resource type, funding and providers. Separate competency reference information supports the `competencyRequired` and `teaches` properties.
 
-The catalogue includes properties covering several broad areas:
+The schema includes properties covering several broad areas:
 
 - **Resource identification and description:** including `headline`, `description`, `identifier`, `url` and `version`.
 - **People and organisations:** including `author`, `contributor`, `provider` and `maintainer`.
@@ -90,9 +104,9 @@ The catalogue includes properties covering several broad areas:
 - **Resource type and duration:** including `learningResourceType`, `timeRequired` and `approxTimeRequired`.
 - **Rights and funding:** including `license`, `copyrightHolder`, `copyrightNotice`, `copyrightYear`, `funder` and `projectFunding`.
 
-The Google Sheet therefore serves as the practical means of maintaining the catalogue data and documenting the metadata schema. The schema itself is not dependent on this particular format: the Google Sheet is its current documentation and data-management implementation.
+The distinction between the origin of a property and its implementation within the Catalyst schema is important. Some properties are derived from Schema.org, providing a recognised basis for describing resources. Others have been defined specifically for the Catalyst to meet requirements not addressed by the existing vocabulary. In addition, controlled vocabularies provide agreed values for selected properties, improving consistency without necessarily requiring new metadata properties.
 
-**[Further detail to add: identify which fields are direct Schema.org properties, which are Catalyst-specific additions, and the rationale for each addition. The origin information in the `Schema Definitions` tab may support this analysis, but should be checked before publication.]**
+The workbook therefore serves both as the practical means of maintaining catalogue data and as the documentation for the schema. Although the Google Sheet is the current implementation and management environment, the underlying metadata structure is not dependent on this particular format.
 
 ## Development of competency vocabularies
 
@@ -105,27 +119,55 @@ Two properties are central to this approach:
 
 These properties address a practical problem in training discovery. Broad subject labels can indicate that a course relates to a particular area, but they do not necessarily tell a prospective learner whether they have the necessary background or what they will be able to learn.
 
-The Catalyst therefore developed competency descriptions intended to be more granular and informative. Rather than relying only on broad subject categories, the vocabulary combines competency areas with specific statements describing knowledge, understanding or ability.
+The Catalyst therefore developed competency descriptions intended to be more granular and informative. Rather than relying only on broad subject categories, the framework combines competency areas with specific statements describing knowledge, understanding or ability.
 
-For example, a competency may identify a broad area such as command-line computing, bioinformatics or artificial intelligence, followed by a more specific statement describing an expected ability or understanding. This structure allows resources to be described in terms that are more meaningful to learners and training providers.
+Competencies are organised into categories and associated individual statements. This structure allows specific competencies to be grouped within broader subject areas while retaining sufficient detail to describe the expectations and learning outcomes of individual resources.
+
+For example, a competency might be represented through a broad category such as Bioinformatics, with an associated statement describing a particular area of knowledge or ability. The combination of category and statement provides a consistent reference that can be used across multiple catalogue records.
 
 The competency vocabularies were developed through expert input from the project team, whose members had experience in designing and delivering digital research skills training. This expertise informed the selection of competency areas and the wording of individual statements.
 
 The distinction between required and taught competencies is important. A learner can use the `competencyRequired` information to judge whether they have the necessary prior knowledge to participate, while the `teaches` information indicates what they may gain from the resource. Together, these properties can help users identify appropriate starting points and understand how resources may contribute to their learning development.
 
-The vocabularies are maintained in supporting tabs within the Google Sheet. These provide the competency categories and individual statements used to populate the `competencyRequired` and `teaches` fields in the catalogue.
+The competency framework is maintained through supporting worksheets within the Google Sheet. These provide the competency categories and individual statements used to populate the catalogue.
 
-**[Further detail to add: explain how competency categories were selected, how statements were drafted and reviewed, whether the team used a common wording convention, and how additions or revisions are governed. It would also be useful to include a few representative examples from the vocabulary.]**
+Unlike simpler controlled vocabularies, competency statements require careful consideration when being added or modified. Proposed changes are therefore subject to review by the Catalyst team to maintain consistency and avoid introducing overlapping or ambiguous descriptions.
 
 ## Implementation and interoperability
 
-The metadata schema is implemented as the underlying structure for the Digital Research Skills Catalyst's online catalogue ([https://digitalskillscatalyst.ac.uk/](https://digitalskillscatalyst.ac.uk/)). The catalogue presents training resources in a browsable format, using the metadata to describe resources and support users in finding relevant provision.
+### Implementation within the Catalyst catalogue
 
-The Google Sheet is directly connected to the website's backend. The `Catalogue` tab contains the records used by the website to populate the online catalogue. This means that the metadata schema is not solely a documentation or planning resource: it is part of the operational infrastructure through which the catalogue is maintained and presented.
+The metadata schema is implemented as the underlying structure for the Digital Research Skills Catalyst's online catalogue (<https://digitalskillscatalyst.ac.uk/>). The catalogue presents training resources in a browsable format, using the metadata to describe resources and support users in finding relevant provision.
 
-Interoperability with TeSS was addressed by mapping the Catalyst metadata fields to TeSS's existing metadata model. The integration uses the established TeSS model rather than requiring TeSS to adopt a separate Catalyst-specific data model. This allows Catalyst courses to be ingested into TeSS through its existing ingestion engine and to appear in the TeSS training-resource discovery environment.
+The Google Sheet is directly connected to the website's backend. The `Catalogue` worksheet contains the records used by the website to populate the online catalogue. The workbook is therefore not solely a documentation or planning resource: it forms part of the operational infrastructure through which the catalogue is maintained and presented.
 
-This implementation demonstrates a practical route for sharing training-resource descriptions across catalogues. The Catalyst can maintain metadata suited to its own catalogue requirements while mapping relevant information to an established external model.
+The workbook also provides guidance for contributors, including definitions of the metadata properties, expected data types, controlled vocabulary options and instructions for maintaining records consistently.
+
+Resources included in the catalogue are intended to represent learning resources rather than standalone scheduled events. This distinction supports the Catalyst's objective of providing a reusable collection of training materials and opportunities for learning, rather than simply listing individual training sessions.
+
+### Relationship with Schema.org
+
+The use of Schema.org provided an established foundation for the Catalyst metadata schema. Rather than defining every property independently, the project adopted relevant existing properties where they met the requirements of the catalogue.
+
+This approach supports the use of recognised metadata terminology and provides a basis for interoperability with systems that also use Schema.org properties.
+
+However, the Catalyst schema is not simply a direct implementation of Schema.org. The catalogue has specific requirements relating to digital research skills training, including detailed descriptions of competencies, training provision and associated project information. Where existing properties did not adequately represent these requirements, Catalyst-specific definitions and controlled vocabularies were introduced.
+
+The `Schema Definitions` worksheet records the provenance of individual properties, distinguishing between those derived from Schema.org and those developed specifically for the Catalyst. This provides a practical reference for understanding the relationship between the underlying vocabulary and the project's extensions.
+
+The approach can therefore be understood as an adaptation and extension of an existing metadata vocabulary, rather than the development of an entirely independent metadata standard.
+
+**[Further detail to add: include a table identifying the Schema.org-derived properties, their corresponding Schema.org definitions or URLs, and the Catalyst-specific properties. For each Catalyst-specific property, explain why an existing Schema.org property was insufficient. This should be checked against the property-origin information in the Schema Definitions worksheet.]**
+
+### Mapping to TeSS
+
+Interoperability with TeSS was addressed by mapping the Catalyst metadata fields to TeSS's existing metadata model.
+
+The integration uses the established TeSS model rather than requiring TeSS to adopt a separate Catalyst-specific data model. This allows Catalyst courses to be ingested into TeSS through its existing ingestion engine and to appear in the TeSS training-resource discovery environment.
+
+The use of an established external model provides a route for sharing resources beyond the Catalyst website. It also allows the Catalyst to maintain metadata suited to its own catalogue requirements while making relevant information available through another training-resource discovery service.
+
+This implementation demonstrates how a specialist catalogue can combine its own metadata requirements with an established external model through metadata mapping.
 
 **[Further technical detail to add: describe the mapping process, the properties mapped, any transformations or value conversions required, and how records are submitted to or ingested by TeSS. Include links to relevant technical documentation or code repositories if available.]**
 
@@ -135,13 +177,29 @@ This implementation demonstrates a practical route for sharing training-resource
 
 The Catalyst schema illustrates the role of metadata in supporting distributed training provision. Where resources are developed by multiple projects and providers, a shared catalogue requires a consistent way to describe them. A metadata schema provides this structure, allowing resources to be brought together without requiring that they were originally developed or delivered in the same way.
 
-The schema was informed by an audit of the existing training portfolio, grounding its design in the characteristics of real resources rather than an abstract description of what a training catalogue might require. This practical starting point helped identify both the metadata that could be reused from existing models and the information that needed to be represented through additional fields.
+The schema was informed by an audit of the existing training portfolio, grounding its design in the characteristics of real resources rather than an abstract description of what a training catalogue might require. This practical starting point helped identify both the metadata that could be reused from existing vocabularies and the information that needed to be represented through additional fields.
+
+The resulting workbook also provides a maintainable reference for contributors, with documented property definitions and controlled vocabularies supporting consistency across the catalogue.
+
+### Reuse and extension of Schema.org
+
+An important aspect of the Catalyst approach was the decision to build on an existing metadata vocabulary rather than develop an entirely independent schema.
+
+Schema.org provided a recognised basis for describing training resources and their associated information. Reusing appropriate properties helped establish consistency with an existing vocabulary and reduced the need to define every metadata concept independently.
+
+However, the requirements of a digital research skills catalogue were not fully addressed by the existing properties. The project therefore introduced Catalyst-specific definitions and controlled vocabularies to represent information that was important to its users, particularly the detailed competencies associated with research training.
+
+This balance between reuse and extension is a practical consideration for specialist catalogues. Adopting an existing vocabulary in its entirety may not capture all the information required by a particular community, while creating an entirely bespoke model can make interoperability more difficult. The Catalyst approach sought to address both concerns by retaining links to established metadata properties while extending the schema where necessary.
+
+The documentation of property origins in the `Schema Definitions` worksheet is particularly important in this respect. It provides a means of distinguishing schema.org properties from project-specific additions and offers a starting point for understanding how the schema could be adapted or reused elsewhere.
 
 ### Balancing interoperability and local requirements
 
-A key design consideration was the balance between interoperability and the specific requirements of the Catalyst catalogue. Reusing established properties and mapping to the TeSS model supports the exchange and discovery of resources beyond the Catalyst website. At the same time, the project needed to capture information that was particularly important to its users.
+A key design consideration was the balance between interoperability and the specific requirements of the Catalyst catalogue.
 
-The approach taken was therefore not to choose between a standardised external model and a bespoke catalogue structure. Instead, it combined existing metadata properties with additional fields and mapped the resulting metadata to TeSS's existing model.
+Reusing established properties and mapping to the TeSS model supports the exchange and discovery of resources beyond the Catalyst website. At the same time, the project needed to capture information that was particularly important to its users.
+
+The approach taken was therefore not to choose between a standardised external model and a bespoke catalogue structure. Instead, it combined existing Schema.org metadata properties with additional Catalyst specific fields and mapped the resulting metadata to TeSS's existing model.
 
 This provides a practical example of how a catalogue can retain information relevant to its own users while supporting integration with an established discovery service.
 
@@ -157,42 +215,32 @@ The value of this approach depends on the quality, consistency and maintenance o
 
 ### Reuse and future development
 
-The combination of documented metadata definitions, controlled vocabularies and mapping to TeSS provides a basis for reuse and further development. Other training catalogues or projects seeking to describe digital research skills resources may find elements of the approach useful, particularly the distinction between required and taught competencies.
+The combination of documented metadata definitions, controlled vocabularies and mapping to TeSS provides a basis for reuse and further development.
+
+Other training catalogues or projects seeking to describe digital research skills resources may find elements of the approach useful, particularly the combination of existing metadata properties with specialist extensions and the distinction between required and taught competencies.
 
 However, reuse will depend on the availability of the schema, clarity of its documentation, licensing, maintenance arrangements and the degree to which its properties align with the needs of other communities.
 
-Future development could include further evaluation of the competency vocabularies, refinement of metadata definitions, documentation of the TeSS mapping, and exploration of how the schema could be adopted or adapted by other training providers.
-
-## Limitations
-
-This paper describes the development and implementation of a metadata schema and competency vocabularies. It does not yet establish the impact of the schema on learner behaviour, training uptake, resource quality or the effectiveness of training discovery.
-
-The schema was developed in the context of the Catalyst's participating projects and catalogue requirements. Although interoperability with TeSS was a central design consideration and the metadata has been mapped to the TeSS model, this should not be taken to demonstrate universal interoperability with all training-resource platforms.
-
-The competency vocabularies were developed through expert input from the project team. Further evaluation involving learners, trainers and other stakeholders would help establish whether the competency statements are consistently understood and sufficiently granular across different domains.
-
-The schema and its vocabularies also require ongoing maintenance as training resources, technologies and skills requirements change. Clear governance for proposing, reviewing and approving changes will be important to support their continued use.
-
 ## Conclusion
 
-The UKRI Digital Research Skills Catalyst developed a metadata schema and associated competency vocabularies to support the description and discovery of digital research skills training resources. Informed by a full audit of courses from seven participating DaSH projects, the schema was designed to combine interoperability with the ability to capture information important to the Catalyst catalogue.
+The UKRI Digital Research Skills Catalyst developed a metadata schema and associated competency vocabularies to support the description and discovery of digital research skills training resources. Informed by an audit of courses from seven participating DaSH projects, the schema was designed to combine interoperability with the ability to capture information important to the Catalyst catalogue.
 
-The work brought together existing learning-resource metadata properties, particularly those associated with Schema.org and TeSS, with additional fields developed to meet catalogue requirements. A particularly important element was the development of granular competency vocabularies describing both the knowledge and skills expected before undertaking a resource and those that the resource aims to develop.
+The work adopted relevant properties from Schema.org as an established basis for describing training resources, while introducing additional Catalyst-specific metadata definitions and controlled vocabularies where existing properties did not adequately represent the requirements of the catalogue.
 
-The schema underpins the Catalyst's browsable online catalogue and has been mapped to TeSS's existing metadata model, enabling Catalyst courses to be ingested into TeSS through its existing ingestion engine.
+A particularly important element was the development of granular competency vocabularies describing both the knowledge and skills expected before undertaking a resource and those that the resource aims to develop. The distinction between `competencyRequired` and `teaches` provides a more detailed description of resource suitability and intended learning outcomes.
 
-Together, the metadata schema, competency vocabularies and implementation provide a practical contribution to the infrastructure supporting digital research skills training. They offer an approach to describing distributed training provision in a consistent, learner-oriented and interoperable way.
+The schema is documented and maintained through a Google Sheet that contains the catalogue records, metadata definitions and supporting vocabularies. It underpins the Catalyst's browsable online catalogue and has been mapped to TeSS's existing metadata model, enabling Catalyst courses to be ingested into TeSS through its existing ingestion engine.
 
----
+Together, the metadata schema, competency vocabularies and implementation provide a practical contribution to the infrastructure supporting digital research skills training. They demonstrate how established metadata vocabularies can be reused and extended to support a specialist training catalogue while retaining opportunities for interoperability and reuse.
 
 ## Data and resource availability
 
 The metadata schema is documented and maintained in a Google Sheet containing the catalogue, schema definitions and supporting controlled vocabularies.
 
-**Google Sheet:** https://docs.google.com/spreadsheets/d/1MSZJ0yUu1pxhve9O3MEai1Bvq16ERj6_6RKTQWZhhiA/edit?gid=1861086780#gid=1861086780
+**Google Sheet:** <https://docs.google.com/spreadsheets/d/1MSZJ0yUu1pxhve9O3MEai1Bvq16ERj6_6RKTQWZhhiA/edit?gid=1861086780#gid=1861086780>
 
-**Online catalogue:** https://digitalskillscatalyst.ac.uk/
+**Online catalogue:** <https://digitalskillscatalyst.ac.uk/>
 
 ## Funding
 
-UKRI Digital Research Skills Catalyst has received funding through the UKRI Digital Research Infrastructure Programme (UKRI/ST/B000299/1).
+The UKRI Digital Research Skills Catalyst received funding through the UKRI Digital Research Infrastructure Programme (UKRI/ST/B000299/1).
