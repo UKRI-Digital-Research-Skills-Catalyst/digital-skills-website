@@ -43,6 +43,25 @@ Join this in-person workshop hosted at the Hub for Applied Bioinformatics @KCL a
 
 </p>
 
+### Fees and Registration
+
+The course fee for this event is £50. Register for the event via the [official workshop page.](https://hab.sites.er.kcl.ac.uk/event/follow-up-using-spreadsheets-to-record-data-and-metadata/)
+
+We are pleased to offer travel scholarships of up to £100 to help cover travel costs as follows:
+- Standard Travel: economy rail, bus or tube travel. 
+
+To apply for a UKRI Digital Research Skills Catalyst Scholarship, please [complete this application form](https://forms.gle/N3LdSCAosVycZphS6) by 12pm on Thursday, 21st January 2027. All applicants will be informed of the outcome of their application by Thursday, 28th January 2027. Priority will be given to researchers at academic institutions and not-for-profit organisations who contribute to research in the UK. 
+
+**Terms and Conditions**
+- You will need to reclaim these expenses by completing an expense form and submitting receipts after participation at the event.
+- Booking must be in delegate’s own name payments cannot be made to a travel company or 3rd party
+- Claims can only be made for items listed in the submitted scholarship application form
+- Travel insurance cannot be claimed 
+- Travel by taxi is only permitted in certain circumstances, please check in advance if you require transport via taxi. 
+
+If you have any questions, please contact: research-digital-skills@york.ac.uk
+
+
 ### About the Workshop
 
 While good experimental design is the first step toward successful bioinformatics analysis, knowing how to properly record and organise your data is just as critical. Because most life scientists and health professionals store data in spreadsheets at some point in their projects, spreadsheets are often where research begins—and how data is handed over to bioinformaticians and analysts.
