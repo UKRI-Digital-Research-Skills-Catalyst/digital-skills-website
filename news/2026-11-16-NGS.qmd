@@ -69,6 +69,28 @@ Completion of the associated online module, [**NGS: RNA-seq**](https://learningh
 
 For further information about the session, visit the [official workshop page](https://hab.sites.er.kcl.ac.uk/event/follow-up-ngs-bulk-rna-seq/) or email hab@kcl.ac.uk
 
+### Fees and Travel Scholarships 
+
+The course fee for this event is £50. Register for the event via the [official workshop page.] (https://hab.sites.er.kcl.ac.uk/event/follow-up-ngs-bulk-rna-seq/)
+
+We are pleased to offer travel scholarships of up to £100 to help cover travel costs as follows:
+
+- Standard Travel: economy rail, bus or tube travel. 
+
+To apply for a travel scholarship, please [complete this form](https://forms.gle/RR5DkrKGMNX559vE8) by 12pm, 15th February 2027. All applicants will be informed of the outcome of their application by 19th February 2027. Priority will be given to researchers at academic institutions and not-for-profit organisations who contribute to research in the UK. 
+
+**Terms and Conditions**
+
+You will need to reclaim these expenses by completing an expense form and submitting receipts after participation at the event.
+
+- Booking must be in delegate’s own name payments cannot be made to a travel company or 3rd party
+- Claims can only be made for items listed in the submitted scholarship application form
+- Travel insurance cannot be claimed 
+- Travel by taxi is only permitted in certain circumstances, please check in advance if you require transport via taxi. 
+
+If you have any questions, please contact: research-digital-skills@york.ac.uk
+
+
  
 ### Location 
 
@@ -77,6 +99,7 @@ The workshop will take place at the Hub for Applied Bioinformatics in the Hodgki
 The HAB space is located on the ground floor of the Hodgkin building at the Guy’s campus (room G60).
 
 **Venue Details** Hodgkins Building, Guy’s Campus, Room G60, Newcomen St, London, SE1 1UL
+
 
 :::
 
