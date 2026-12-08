@@ -147,29 +147,36 @@ Resources included in the catalogue are intended to represent learning resources
 
 ### Relationship with Schema.org
 
-The use of Schema.org provided an established foundation for the Catalyst metadata schema. Rather than defining every property independently, the project adopted relevant existing properties where they met the requirements of the catalogue.
+Schema.org provided the starting point for the development of the Catalyst metadata schema. The project team reviewed the available Schema.org properties relevant to learning resources and selected those that met the information and functionality requirements of the Catalyst website. Selection was informed by the team's previous experience of digital research training and, principally, by whether each property would support the website's catalogue and its users.
 
-This approach supports the use of recognised metadata terminology and provides a basis for interoperability with systems that also use Schema.org properties.
+Where a suitable Schema.org property was available, the intention was to use it with its original definition unchanged. This retained established terminology and supported interoperability with other databases that use Schema.org definitions, including TeSS. The Catalyst schema therefore builds on an existing vocabulary rather than introducing an entirely independent set of metadata definitions.
 
-However, the Catalyst schema is not simply a direct implementation of Schema.org. The catalogue has specific requirements relating to digital research skills training, including detailed descriptions of competencies, training provision and associated project information. Where existing properties did not adequately represent these requirements, Catalyst-specific definitions and controlled vocabularies were introduced.
+Four additional properties were developed to meet specific website requirements not addressed by the selected Schema.org properties:
 
-The `Schema Definitions` worksheet records the provenance of individual properties, distinguishing between those derived from Schema.org and those developed specifically for the Catalyst. This provides a practical reference for understanding the relationship between the underlying vocabulary and the project's extensions.
+| Catalyst-specific property | Purpose |
+|---|---|
+| `approxTimeRequired` | Provides discrete categories for the time required to complete a resource, simplifying filtering in the catalogue. |
+| `bespoke` | Records whether a course can be delivered on request as a bespoke or on-demand offering, allowing users to identify courses that may be arranged by contacting the Catalyst team. |
+| `featuredText` | Provides a headline for selected catalogue entries, which are pinned at the top of the catalogue. Examples include “New materials” and “Sign-up open now”. |
+| `timeReadable` | Reformats the Schema.org `timeRequired` duration into a human-readable format for display, such as “X hours”. |
 
-The approach can therefore be understood as an adaptation and extension of an existing metadata vocabulary, rather than the development of an entirely independent metadata standard.
+The two additional time-related properties serve different purposes: `approxTimeRequired` supports catalogue filtering, while `timeReadable` provides a more accessible display of the duration. Neither changes the definition of the underlying Schema.org `timeRequired` property.
 
-**[Further detail to add: include a table identifying the Schema.org-derived properties, their corresponding Schema.org definitions or URLs, and the Catalyst-specific properties. For each Catalyst-specific property, explain why an existing Schema.org property was insufficient. This should be checked against the property-origin information in the Schema Definitions worksheet.]**
+The project also developed controlled vocabularies for relevant fields. These provide permitted values specific to the Catalyst courses, supporting consistent metadata entry and helping users filter and discover resources. These values and associated guidance do not change the definitions of the underlying Schema.org properties.
+
+The resulting schema combines established Schema.org properties with a small number of additional fields and Catalyst-specific controlled vocabularies. The property definitions, permitted values and associated guidance are documented in the `Schema Definitions` and vocabulary tabs of the metadata Google Sheet.
 
 ### Mapping to TeSS
 
-Interoperability with TeSS was addressed by mapping the Catalyst metadata fields to TeSS's existing metadata model.
+Interoperability with TeSS was addressed by identifying the metadata properties required for TeSS Learning Material entries. The Catalyst team carried out the implementation, with the TeSS team advising on the required properties. The integration used properties shared by the Catalyst schema and Schema.org, retaining their established definitions. Catalyst-specific properties were not included in the TeSS records because they were not required for TeSS Learning Material entries.
 
-The integration uses the established TeSS model rather than requiring TeSS to adopt a separate Catalyst-specific data model. This allows Catalyst courses to be ingested into TeSS through its existing ingestion engine and to appear in the TeSS training-resource discovery environment.
+The Catalyst team developed a Python script to retrieve the relevant metadata fields from the published catalogue data and generate JSON-LD entries for each course on the Catalyst website. These entries use Schema.org's `LearningResource` type and are embedded in the corresponding course webpages. As the shared properties use consistent definitions, no mapping between different property vocabularies or changes to the underlying metadata definitions were required.
 
-The use of an established external model provides a route for sharing resources beyond the Catalyst website. It also allows the Catalyst to maintain metadata suited to its own catalogue requirements while making relevant information available through another training-resource discovery service.
+Following approval by the TeSS team, the JSON-LD embedded in the Catalyst webpages was ingested into TeSS using its existing ingestion system. TeSS automatically checks the webpages daily for changes, allowing the records in TeSS to be updated when the corresponding Catalyst entries change. No modifications to the TeSS ingestion engine were required.
 
-This implementation demonstrates how a specialist catalogue can combine its own metadata requirements with an established external model through metadata mapping.
+This approach allows the Catalyst to retain additional metadata to support its own catalogue while making the shared learning-resource metadata available through TeSS. It provides a practical route for distributing Catalyst resources through an established training-resource discovery service without requiring a separate TeSS-specific metadata model.
 
-**[Further technical detail to add: describe the mapping process, the properties mapped, any transformations or value conversions required, and how records are submitted to or ingested by TeSS. Include links to relevant technical documentation or code repositories if available.]**
+The Python script used to generate the JSON-LD is available in the [Catalyst website repository](https://github.com/UKRI-Digital-Research-Skills-Catalyst/digital-skills-website/blob/main/generate_jsonld.py).
 
 ## Discussion
 
